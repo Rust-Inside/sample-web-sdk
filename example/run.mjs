@@ -16,7 +16,7 @@ for (const post of app.posts) {
   const path = process.env.SAMPLE_ATTACHMENT;
   if (path) {
     const blob = await openAsBlob(path);
-    const result = await app.media.upload(receipt.reportId, new File([blob], basename(path)));
-    console.log('Attachment', result.attachment_id);
+    const result = await app.api.uploadAttachment(receipt.reportId, new File([blob], basename(path)));
+    console.log('Attachment', result.attachmentId);
   }
 }

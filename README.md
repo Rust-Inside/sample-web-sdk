@@ -9,7 +9,7 @@ Use `canReport` to check the viewer and author IDs from the feed locally. Call `
 Install the release tarball with npm.
 
 ```sh
-npm install https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.4.0/sample-rust-core-web-0.4.0.tgz
+npm install https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.5.0/sample-rust-core-web-0.5.0.tgz
 ```
 
 ## Report a post
@@ -25,6 +25,14 @@ if (api.canReport(viewerId, post.author_id)) {
 }
 ```
 
+## Attach a photo or video
+
+Use `api.uploadPolicy()` to populate the picker. Pass the report ID and selected file (`File`) to the same client. The SDK checks the latest policy and returns an `attachmentId` after uploading.
+
+```js
+const attachment = await api.uploadAttachment(receipt.reportId, file);
+```
+
 ## Run the example
 
 Set `SAMPLE_API_TOKEN` to the running server’s token. The example uses `http://127.0.0.1:8080` by default. Set `SAMPLE_API_ORIGIN` to use another server.
@@ -37,6 +45,6 @@ npm start
 
 For the browser example, run `npm run dev` with Node.js 22.12+. Only other users’ posts have a report button.
 
-The attachment example uses the upload endpoints on the server’s main branch. Set `SAMPLE_ATTACHMENT` to an absolute file path for the CLI to check the server policy and attach the file after reporting. In the browser, submit a report, open the attachment control and select a file.
+To attach a file from the CLI, set `SAMPLE_ATTACHMENT` to its absolute path before running the example. In the browser, open the attachment picker after submitting the report.
 
-[Example](https://github.com/Rust-Inside/sample-web-sdk/blob/main/example/report.mjs) · [GitHub Release](https://github.com/Rust-Inside/sample-web-sdk/releases/tag/v0.4.0) · [Run the server](https://github.com/Rust-Inside/sample-server-sdk)
+[Example](https://github.com/Rust-Inside/sample-web-sdk/blob/main/example/report.mjs) · [GitHub Release](https://github.com/Rust-Inside/sample-web-sdk/releases/tag/v0.5.0) · [Run the server](https://github.com/Rust-Inside/sample-server-sdk)

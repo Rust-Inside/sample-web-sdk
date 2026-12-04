@@ -1,4 +1,3 @@
-import { reportMedia } from './media.mjs';
 import { Configuration, DefaultApi, ReportReason } from 'sample-rust-core-web';
 
 export async function loadReports(origin, token) {
@@ -16,7 +15,7 @@ export async function loadReports(origin, token) {
   return {
     profile,
     posts,
-    media: reportMedia(origin, token),
+    api,
     async report(targetId) {
       if (!posts.find(post => post.id === targetId)?.canReport) {
         throw new Error('This post cannot be reported');
