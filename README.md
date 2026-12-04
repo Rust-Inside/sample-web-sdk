@@ -37,4 +37,6 @@ npm start
 
 For the browser example, run `npm run dev` with Node.js 22.12+. Only other users’ posts have a report button.
 
+The attachment example uses the upload endpoints on the server’s main branch. Set `SAMPLE_ATTACHMENT` to an absolute file path for the CLI to check the server policy and attach the file after reporting. In the browser, submit a report, open the attachment control and select a file.
+
 [Example](https://github.com/Rust-Inside/sample-web-sdk/blob/main/example/report.mjs) · [GitHub Release](https://github.com/Rust-Inside/sample-web-sdk/releases/tag/v0.4.0) · [Run the server](https://github.com/Rust-Inside/sample-server-sdk)

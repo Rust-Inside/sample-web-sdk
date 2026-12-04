@@ -5,8 +5,10 @@
 <title>게시물 신고</title>
 <style>
   body { max-width: 32rem; margin: 12vh auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #182b30; }
-  li { padding: .75rem 0; border-bottom: 1px solid #d9e0e0; display: flex; justify-content: space-between; }
+  li { padding: .75rem 0; border-bottom: 1px solid #d9e0e0; display: flex; flex-wrap: wrap; justify-content: space-between; }
   ul { padding: 0; } button, input { font: inherit; } input { max-width: 50%; }
+  details { flex-basis: 100%; margin-top: .5rem; } summary { cursor: pointer; }
+  details form { margin-top: .5rem; } output { display: block; overflow-wrap: anywhere; }
 </style>
 <main>
   <h1>게시물 신고</h1>
@@ -17,5 +19,15 @@
   <ul id="posts"></ul>
   <p id="status" role="status"></p>
 </main>
+<template id="attachment">
+  <details>
+    <summary>사진·동영상 첨부</summary>
+    <form>
+      <label>파일 선택 <input type="file" name="file" disabled required></label>
+      <button disabled>첨부하기</button>
+      <output role="status"></output>
+    </form>
+  </details>
+</template>
 <script type="module" src="./browser.mjs"></script>
 </html>
