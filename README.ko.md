@@ -1,44 +1,37 @@
-# Sample Rust Core · 웹 SDK
+# Web / TypeScript SDK · v0.3.0
 
 [English](README.md)
 
-웹 앱에서 SDK의 `account.getMe()`를 호출하면 로그인한 사용자의 프로필을 받습니다. 인증 헤더를 붙여 `GET /v1/me`를 요청하는 코드는 Rust 라이브러리에 있습니다. Rust Inside는 이 라이브러리를 WebAssembly로 빌드하고 웹 SDK를 `sample-rust-core-web` npm 패키지로 배포합니다. [Rust 구현](https://github.com/Rust-Inside/sample-rust-core/blob/v0.2.0/src/api.rs)
+Rust 서버에서 내 프로필을 조회하고 게시물을 신고하는 HTTP 클라이언트입니다. 서버가 SQLite에 신고를 저장하면 접수증을 받습니다.
 
-## npm으로 설치
+## 설치
 
-웹 프로젝트에서 다음 명령을 실행하세요. npm이 릴리스에서 패키지를 내려받아 설치합니다. [v0.2.0 릴리스](https://github.com/Rust-Inside/sample-web-sdk/releases/tag/v0.2.0)
+웹 프로젝트에 릴리스의 npm 패키지를 설치하세요. JavaScript 클라이언트와 TypeScript 타입 선언이 함께 들어 있습니다.
 
 ```sh
-npm install https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.2.0/sample-rust-core-web-0.2.0.tgz
+npm install https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.3.0/sample-rust-core-web-0.3.0.tgz
 ```
 
-브라우저는 ES 모듈과 WebAssembly를 지원해야 합니다. 번들러가 배포 결과물에 패키지의 `index_bg.wasm`을 포함하는지 확인하세요.
-
-## 로그인한 사용자 조회
-
-앱을 시작할 때 `init()`을 한 번 호출해 WebAssembly를 불러옵니다. 로그인 후 API 서버 주소와 `Authorization` 헤더 값으로 `AccountClient`를 만드세요. 서버가 Bearer 인증을 쓰면 `Bearer` 접두사까지 전달합니다.
+## 프로필 조회와 신고
 
 ```js
-import init, { AccountClient } from 'sample-rust-core-web';
+import { Configuration, DefaultApi, ReportReason } from 'sample-rust-core-web';
 
-await init();
-
-export function openSession(apiOrigin, authorization) {
-  return new AccountClient(apiOrigin, authorization);
-}
-
-export async function profileName(account) {
-  const me = await account.getMe();
-  try {
-    return me.displayName;
-  } finally {
-    me.free();
-  }
-}
+const api = new DefaultApi(new Configuration({ basePath: origin, apiKey: `Bearer ${token}` }));
+const profile = await api.getMe();
+const receipt = await api.report({ reportRequest: { targetId: 'post-42', reason: ReportReason.Spam } });
 ```
 
-`getMe()`가 반환하는 `Me`에서 `id`, `handle`, `displayName` 중 필요한 값을 읽은 뒤 `me.free()`를 호출하세요. 요청 오류는 호출부에서 `try/catch`로 처리합니다. 클라이언트는 로그인 세션 동안 재사용하고 로그아웃할 때 `account.free()`로 해제하세요.
+터미널 예제는 Node.js 22 이상에서 실행할 수 있습니다. 브라우저에서는 웹 앱과 API를 같은 출처로 제공하거나 리버스 프록시에서 앱 출처, JSON 요청, Authorization 헤더를 허용하세요.
 
-## 라이선스
+## 실행 예제
 
-[MIT](LICENSE)
+먼저 [Rust 서버](https://github.com/Rust-Inside/sample-rust-core/blob/main/README.ko.md)를 실행하세요. 서버에 설정한 `SAMPLE_API_TOKEN`을 예제 셸에도 설정하고 이 저장소의 기본 브랜치에서 아래 명령을 실행합니다. 주소는 `SAMPLE_API_ORIGIN`으로 바꿀 수 있고 기본값은 `http://127.0.0.1:8080`입니다.
+
+```sh
+cd example
+npm install
+npm start
+```
+
+[실행 코드](https://github.com/Rust-Inside/sample-web-sdk/blob/main/example/report.mjs) · [v0.3.0 릴리스](https://github.com/Rust-Inside/sample-web-sdk/releases/tag/v0.3.0) · [MIT](LICENSE)

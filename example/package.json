@@ -1,0 +1,9 @@
+{
+  "name": "sample-rust-web-example",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node run.mjs" },
+  "dependencies": {
+    "sample-rust-core-web": "https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.3.0/sample-rust-core-web-0.3.0.tgz"
+  }
+}

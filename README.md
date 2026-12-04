@@ -1,44 +1,37 @@
-# Sample Rust Core · Web SDK
+# Web / TypeScript SDK · v0.3.0
 
 [한국어](README.ko.md)
 
-The web SDK lets a browser app fetch the signed-in user's profile with `account.getMe()`. The Rust library sends the authenticated request to `GET /v1/me`. Rust Inside builds the library for WebAssembly and publishes the SDK as the `sample-rust-core-web` npm package. [Rust implementation](https://github.com/Rust-Inside/sample-rust-core/blob/v0.2.0/src/api.rs)
+Use this HTTP client to read the signed-in profile and submit a post report. The Rust server saves the report in SQLite and returns a receipt.
 
-## Install with npm
+## Installation
 
-Run this command from your web project. npm installs the package from the release archive. [Release v0.2.0](https://github.com/Rust-Inside/sample-web-sdk/releases/tag/v0.2.0)
+Install the published npm tarball in a web project. It contains the JavaScript client and TypeScript declarations.
 
 ```sh
-npm install https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.2.0/sample-rust-core-web-0.2.0.tgz
+npm install https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.3.0/sample-rust-core-web-0.3.0.tgz
 ```
 
-The browser must support ES modules and WebAssembly. Make sure your bundler includes the package's `index_bg.wasm` file in the deployed app.
-
-## Get the signed-in user's profile
-
-Call `init()` once at startup to load WebAssembly. After sign-in, create an `AccountClient` with the API server's origin and the full `Authorization` header value, including the `Bearer` prefix if your server uses it.
+## Read a profile and report a post
 
 ```js
-import init, { AccountClient } from 'sample-rust-core-web';
+import { Configuration, DefaultApi, ReportReason } from 'sample-rust-core-web';
 
-await init();
-
-export function openSession(apiOrigin, authorization) {
-  return new AccountClient(apiOrigin, authorization);
-}
-
-export async function profileName(account) {
-  const me = await account.getMe();
-  try {
-    return me.displayName;
-  } finally {
-    me.free();
-  }
-}
+const api = new DefaultApi(new Configuration({ basePath: origin, apiKey: `Bearer ${token}` }));
+const profile = await api.getMe();
+const receipt = await api.report({ reportRequest: { targetId: 'post-42', reason: ReportReason.Spam } });
 ```
 
-`getMe()` returns a `Me` object with `id`, `handle`, and `displayName`. Read the fields you need before calling `me.free()`. Handle failed requests with `try/catch` at the call site. Reuse the client for the session and call `account.free()` at sign-out.
+Run the example with Node.js 22+. In a browser, serve the app and API on the same origin or configure your reverse proxy for the app origin, JSON and the Authorization header.
 
-## License
+## Run the example
 
-[MIT](LICENSE)
+Start the [Rust server](https://github.com/Rust-Inside/sample-rust-core), set the same `SAMPLE_API_TOKEN` in the example shell, and run from the default branch of this repository. `SAMPLE_API_ORIGIN` defaults to `http://127.0.0.1:8080`.
+
+```sh
+cd example
+npm install
+npm start
+```
+
+[Example source](https://github.com/Rust-Inside/sample-web-sdk/blob/main/example/report.mjs) · [v0.3.0 release](https://github.com/Rust-Inside/sample-web-sdk/releases/tag/v0.3.0) · [MIT](LICENSE)
