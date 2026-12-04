@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게시물 신고</title>
+<style>
+  body { max-width: 32rem; margin: 12vh auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #182b30; }
+  li { padding: .75rem 0; border-bottom: 1px solid #d9e0e0; display: flex; justify-content: space-between; }
+  ul { padding: 0; } button, input { font: inherit; } input { max-width: 50%; }
+</style>
+<main>
+  <h1>게시물 신고</h1>
+  <form id="connect">
+    <label>서버 토큰 <input name="token" type="password" required></label>
+    <button>게시물 보기</button>
+  </form>
+  <ul id="posts"></ul>
+  <p id="status" role="status"></p>
+</main>
+<script type="module" src="./browser.mjs"></script>
+</html>
