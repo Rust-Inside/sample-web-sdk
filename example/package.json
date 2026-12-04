@@ -7,7 +7,7 @@
     "dev": "vite"
   },
   "dependencies": {
-    "sample-rust-core-web": "https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.3.0/sample-rust-core-web-0.3.0.tgz"
+    "sample-rust-core-web": "https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.4.0/sample-rust-core-web-0.4.0.tgz"
   },
   "devDependencies": {
     "vite": "7.3.8"

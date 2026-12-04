@@ -2,41 +2,39 @@
 
 [한국어](README.ko.md)
 
-A JavaScript client with TypeScript declarations for the Rust API.
+Use `canReport` to check the viewer and author IDs from the feed locally. Call `report` to submit the report and receive a receipt. The server checks the same Rust rule against its database.
 
-## Installation
+## Install
 
-Install the release tarball in your web project.
+Install the release tarball with npm.
 
 ```sh
-npm install https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.3.0/sample-rust-core-web-0.3.0.tgz
+npm install https://github.com/Rust-Inside/sample-web-sdk/releases/download/v0.4.0/sample-rust-core-web-0.4.0.tgz
 ```
 
-## Shared report rule
-
-The browser and Node.js run the Rust rule as WebAssembly. Both the app and the server use that function to reject self-reports.
+## Report a post
 
 ```js
-const app = await loadReports(location.origin, token);
-for (const post of app.posts) {
-  if (!post.canReport) continue;
-  const receipt = await app.report(post.id);
+import { Configuration, DefaultApi, ReportReason } from 'sample-rust-core-web';
+
+const api = new DefaultApi(new Configuration({ basePath: origin, apiKey: `Bearer ${token}` }));
+if (api.canReport(viewerId, post.author_id)) {
+  const receipt = await api.report({
+    reportRequest: { targetId: post.id, reason: ReportReason.Spam },
+  });
 }
 ```
 
-See the [browser example](example/browser.mjs) for the button handler.
-
 ## Run the example
 
-Clone [sample-rust-core](https://github.com/Rust-Inside/sample-rust-core) next to this repository and run its main branch. Install rustup. Set the same `SAMPLE_API_TOKEN` in the example shell. `SAMPLE_API_ORIGIN` defaults to `http://127.0.0.1:8080`.
+Set `SAMPLE_API_TOKEN` to the running server’s token. The example uses `http://127.0.0.1:8080` by default. Set `SAMPLE_API_ORIGIN` to use another server.
 
 ```sh
-bash ../sample-rust-core/scripts/build-policy.sh web example/vendor
 cd example
 npm install
 npm start
 ```
 
-For the browser UI, run `npm run dev` from example and open the printed URL. Enter the server token. Only `post-42` has a report button. The dev server requires Node.js 22.12 or newer.
+For the browser example, run `npm run dev` with Node.js 22.12+. Only other users’ posts have a report button.
 
-[Example source](https://github.com/Rust-Inside/sample-web-sdk/blob/main/example/report.mjs) · [v0.3.0 release](https://github.com/Rust-Inside/sample-web-sdk/releases/tag/v0.3.0) · [MIT](LICENSE)
+[Example](https://github.com/Rust-Inside/sample-web-sdk/blob/main/example/report.mjs) · [GitHub Release](https://github.com/Rust-Inside/sample-web-sdk/releases/tag/v0.4.0) · [Run the server](https://github.com/Rust-Inside/sample-server-sdk)

@@ -1,19 +1,6 @@
 import { Configuration, DefaultApi, ReportReason } from 'sample-rust-core-web';
 
-async function loadPolicy() {
-  const url = new URL('./vendor/report_policy.wasm', import.meta.url);
-  if (url.protocol === 'file:') {
-    const { readFile } = await import('node:fs/promises');
-    return WebAssembly.instantiate(await readFile(url));
-  }
-  const response = await fetch(url);
-  if (!response.ok) throw new Error('Build the Rust report policy first');
-  return WebAssembly.instantiate(await response.arrayBuffer());
-}
-
 export async function loadReports(origin, token) {
-  const module = await loadPolicy();
-  const canReport = module.instance.exports.report_can_report;
   const api = new DefaultApi(new Configuration({ basePath: origin, apiKey: `Bearer ${token}` }));
   const response = await fetch(new URL('/v1/report-feed', origin), {
     headers: { Authorization: `Bearer ${token}` },
@@ -23,7 +10,7 @@ export async function loadReports(origin, token) {
   const profile = await api.getMe();
   const posts = feed.posts.map(post => ({
     id: post.id,
-    canReport: Boolean(canReport(feed.viewer_id, post.author_id)),
+    canReport: api.canReport(feed.viewer_id, post.author_id),
   }));
   return {
     profile,
